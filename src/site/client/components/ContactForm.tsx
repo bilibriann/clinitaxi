@@ -6,7 +6,8 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 // de correo del visitante con el mensaje armado hacia `email`, como antes.
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as
+  string | undefined;
 
 const MOTIVOS = [
   'Cotización de taxímetro',
@@ -27,7 +28,8 @@ const PATRON_EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 const PATRON_TELEFONO = /^(\+?56)?\s?9\s?\d{4}\s?\d{4}$/;
 const PATRON_NOMBRE = /^[\p{L}][\p{L}\s'.-]+$/u;
 const PATRON_ENLACE = /(https?:\/\/|www\.)\S+/gi;
-const PATRON_SPAM = /\b(viagra|casino|crypto|bitcoin|forex|loan|seo services|backlinks?)\b|<[^>]+>|\[url=/i;
+const PATRON_SPAM =
+  /\b(viagra|casino|crypto|bitcoin|forex|loan|seo services|backlinks?)\b|<[^>]+>|\[url=/i;
 
 type Campos = {
   nombre: string;
@@ -37,7 +39,8 @@ type Campos = {
   mensaje: string;
 };
 type Errores = Partial<Record<keyof Campos, string>>;
-type Estado = 'editando' | 'enviando' | 'enviado' | 'abierto' | 'bloqueado' | 'error';
+type Estado =
+  'editando' | 'enviando' | 'enviado' | 'abierto' | 'bloqueado' | 'error';
 
 const VACIO: Campos = {
   nombre: '',
@@ -51,17 +54,20 @@ function validar(c: Campos): Errores {
   const e: Errores = {};
   const nombre = c.nombre.trim();
   if (nombre.length < 3) e.nombre = 'Ingresa tu nombre (mínimo 3 caracteres).';
-  else if (!PATRON_NOMBRE.test(nombre)) e.nombre = 'El nombre solo puede contener letras.';
+  else if (!PATRON_NOMBRE.test(nombre))
+    e.nombre = 'El nombre solo puede contener letras.';
 
   if (!PATRON_EMAIL.test(c.email.trim())) e.email = 'Ingresa un correo válido.';
 
   const telefono = c.telefono.trim();
-  if (telefono && !PATRON_TELEFONO.test(telefono)) e.telefono = 'Usa el formato +56 9 1234 5678.';
+  if (telefono && !PATRON_TELEFONO.test(telefono))
+    e.telefono = 'Usa el formato +56 9 1234 5678.';
 
   if (!c.motivo) e.motivo = 'Selecciona un motivo.';
 
   const mensaje = c.mensaje.trim();
-  if (mensaje.length < MENSAJE_MIN) e.mensaje = `Cuéntanos un poco más (mínimo ${MENSAJE_MIN} caracteres).`;
+  if (mensaje.length < MENSAJE_MIN)
+    e.mensaje = `Cuéntanos un poco más (mínimo ${MENSAJE_MIN} caracteres).`;
   else if ((mensaje.match(PATRON_ENLACE) ?? []).length > MAX_ENLACES)
     e.mensaje = `El mensaje no puede tener más de ${MAX_ENLACES} enlaces.`;
   else if (PATRON_SPAM.test(mensaje))
@@ -81,7 +87,8 @@ const claseInput = (error?: string) =>
   `w-full bg-white border rounded-lg px-4 text-black focus:ring-2 focus:ring-primary focus:border-primary transition-all ${
     error ? 'border-error' : 'border-outline-variant'
   }`;
-const claseLabel = 'block text-xs font-bold text-on-surface-variant uppercase tracking-wider';
+const claseLabel =
+  'block text-xs font-bold text-on-surface-variant uppercase tracking-wider';
 
 export default function ContactForm({ email }: { email: string }) {
   const [campos, setCampos] = useState<Campos>(VACIO);
@@ -93,7 +100,11 @@ export default function ContactForm({ email }: { email: string }) {
 
   const cambiar =
     (campo: keyof Campos) =>
-    (ev: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    (
+      ev: ChangeEvent<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >,
+    ) => {
       setCampos((c) => ({ ...c, [campo]: ev.target.value }));
       if (errores[campo]) setErrores((e) => ({ ...e, [campo]: undefined }));
       if (estado === 'error') setEstado('editando');
@@ -107,14 +118,18 @@ export default function ContactForm({ email }: { email: string }) {
     setErrores(encontrados);
     if (Object.keys(encontrados).length > 0) {
       const primero = Object.keys(encontrados)[0];
-      ev.currentTarget.querySelector<HTMLElement>(`[name="${primero}"]`)?.focus();
+      ev.currentTarget
+        .querySelector<HTMLElement>(`[name="${primero}"]`)
+        ?.focus();
       return;
     }
 
     // Filtros antibot. Nunca se finge el éxito: si un filtro se equivoca con una
     // persona, debe saber que su mensaje no salió. Lo escrito se conserva.
     if (trampa || Date.now() - montadoEn.current < TIEMPO_MINIMO_MS) {
-      setMensajeError('Tu mensaje no se envió. Espera unos segundos e intenta nuevamente.');
+      setMensajeError(
+        'Tu mensaje no se envió. Espera unos segundos e intenta nuevamente.',
+      );
       setEstado('error');
       return;
     }
@@ -171,8 +186,11 @@ export default function ContactForm({ email }: { email: string }) {
         body: datos,
         headers: { Accept: 'application/json' },
       });
-      const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
-      if (!res.ok || json?.success === false) throw new Error('envío rechazado');
+      const json = (await res.json().catch(() => null)) as {
+        success?: boolean;
+      } | null;
+      if (!res.ok || json?.success === false)
+        throw new Error('envío rechazado');
       registrarEnvio();
       setEstado('enviado');
     } catch {
@@ -204,20 +222,30 @@ export default function ContactForm({ email }: { email: string }) {
       bloqueado: {
         icono: 'hourglass_top',
         titulo: 'Espera un momento',
-        texto: 'Ya enviaste un mensaje hace poco. Intenta nuevamente en un minuto.',
+        texto:
+          'Ya enviaste un mensaje hace poco. Intenta nuevamente en un minuto.',
       },
     }[estado];
     return (
       <div className="space-y-4 text-center py-10" role="status">
-        <span className="material-symbols-outlined text-5xl text-accent">{textos.icono}</span>
+        <span
+          className="material-symbols-outlined text-5xl text-accent"
+          aria-hidden="true"
+        >
+          {textos.icono}
+        </span>
         <h3 className="text-2xl font-bold text-black">{textos.titulo}</h3>
         <p className="text-on-surface-variant">{textos.texto}</p>
         <button
           type="button"
-          onClick={estado === 'bloqueado' ? () => setEstado('editando') : reiniciar}
+          onClick={
+            estado === 'bloqueado' ? () => setEstado('editando') : reiniciar
+          }
           className="font-bold text-accent hover:underline"
         >
-          {estado === 'bloqueado' ? 'Volver al formulario' : 'Enviar otro mensaje'}
+          {estado === 'bloqueado'
+            ? 'Volver al formulario'
+            : 'Enviar otro mensaje'}
         </button>
       </div>
     );
@@ -368,7 +396,9 @@ export default function ContactForm({ email }: { email: string }) {
       >
         {estado === 'enviando' ? 'Enviando…' : 'Enviar mensaje'}
       </button>
-      <p className="text-xs text-on-surface-variant text-center">* Campos obligatorios</p>
+      <p className="text-xs text-on-surface-variant text-center">
+        * Campos obligatorios
+      </p>
     </form>
   );
 }

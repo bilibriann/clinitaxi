@@ -1,6 +1,10 @@
 import Reveal from './Reveal';
 
-export default function TrustBar({ yearsOfExperience }: { yearsOfExperience: string }) {
+export default function TrustBar({
+  yearsOfExperience,
+}: {
+  yearsOfExperience: string;
+}) {
   const items = [
     { icon: 'gavel', label: 'Autorizado por el MTT' },
     { icon: 'history', label: `+${yearsOfExperience} años de trayectoria` },
@@ -15,8 +19,15 @@ export default function TrustBar({ yearsOfExperience }: { yearsOfExperience: str
           {items.map((item, indice) => (
             <Reveal key={item.icon} retraso={indice * 120}>
               <div className="item-interactivo-oscuro flex h-full items-center gap-3 p-4 md:p-6 bg-surface-dark">
-                <span className="material-symbols-outlined text-accent">{item.icon}</span>
-                <span className="text-white/90 text-sm font-medium">{item.label}</span>
+                <span
+                  className="material-symbols-outlined text-accent"
+                  aria-hidden="true"
+                >
+                  {item.icon}
+                </span>
+                <span className="text-white/90 text-sm font-medium">
+                  {item.label}
+                </span>
               </div>
             </Reveal>
           ))}

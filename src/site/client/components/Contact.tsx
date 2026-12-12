@@ -2,7 +2,11 @@ import type { SiteViewModel } from '../../site.service';
 import ContactForm from './ContactForm';
 import Reveal from './Reveal';
 
-export default function Contact({ contact }: { contact: SiteViewModel['contact'] }) {
+export default function Contact({
+  contact,
+}: {
+  contact: SiteViewModel['contact'];
+}) {
   const base = import.meta.env.BASE_URL;
   return (
     <section id="contacto" className="relative overflow-hidden py-24 bg-white">
@@ -31,34 +35,78 @@ export default function Contact({ contact }: { contact: SiteViewModel['contact']
               <div className="space-y-5">
                 <div className="group flex items-center gap-5">
                   <div className="w-12 h-12 rounded-full bg-surface-alt border border-outline-variant flex items-center justify-center text-primary shrink-0 transition-colors duration-200 group-hover:border-accent/50 group-hover:text-accent">
-                    <span className="material-symbols-outlined">call</span>
+                    <span
+                      className="material-symbols-outlined"
+                      aria-hidden="true"
+                    >
+                      call
+                    </span>
                   </div>
-                  <a href="tel:+56950646818" className="font-semibold text-black hover:text-accent transition-colors">{contact.phone}</a>
+                  <a
+                    href={`tel:${contact.phoneHref}`}
+                    className="font-semibold text-black hover:text-accent transition-colors"
+                  >
+                    {contact.phone}
+                  </a>
                 </div>
                 <div className="group flex items-center gap-5">
                   <div className="w-12 h-12 rounded-full bg-surface-alt border border-outline-variant flex items-center justify-center text-primary shrink-0 transition-colors duration-200 group-hover:border-accent/50 group-hover:text-accent">
-                    <span className="material-symbols-outlined">schedule</span>
+                    <span
+                      className="material-symbols-outlined"
+                      aria-hidden="true"
+                    >
+                      schedule
+                    </span>
                   </div>
-                  <span className="font-semibold text-black">{contact.hours}</span>
+                  <span className="font-semibold text-black">
+                    {contact.hours}
+                  </span>
                 </div>
                 <div className="group flex items-center gap-5">
                   <div className="w-12 h-12 rounded-full bg-surface-alt border border-outline-variant flex items-center justify-center text-primary shrink-0 transition-colors duration-200 group-hover:border-accent/50 group-hover:text-accent">
-                    <span className="material-symbols-outlined">location_on</span>
+                    <span
+                      className="material-symbols-outlined"
+                      aria-hidden="true"
+                    >
+                      location_on
+                    </span>
                   </div>
-                  <span className="font-semibold text-black">{contact.address}</span>
+                  <span className="font-semibold text-black">
+                    {contact.address}
+                  </span>
                 </div>
                 <div className="h-px bg-outline-variant" />
                 <div className="flex items-center gap-5">
                   <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center text-on-accent shrink-0">
-                    <span className="material-symbols-outlined">mail</span>
+                    <span
+                      className="material-symbols-outlined"
+                      aria-hidden="true"
+                    >
+                      mail
+                    </span>
                   </div>
-                  <a href={`mailto:${contact.email}`} className="font-semibold text-black hover:text-accent transition-colors">{contact.email}</a>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="font-semibold text-black hover:text-accent transition-colors"
+                  >
+                    {contact.email}
+                  </a>
                 </div>
                 <div className="flex items-center gap-5">
                   <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center text-on-accent shrink-0">
-                    <span className="material-symbols-outlined">language</span>
+                    <span
+                      className="material-symbols-outlined"
+                      aria-hidden="true"
+                    >
+                      language
+                    </span>
                   </div>
-                  <a href={`https://${contact.website}`} className="font-semibold text-black hover:text-accent transition-colors">{contact.website}</a>
+                  <a
+                    href={`https://${contact.website}`}
+                    className="font-semibold text-black hover:text-accent transition-colors"
+                  >
+                    {contact.website}
+                  </a>
                 </div>
               </div>
             </div>
@@ -66,8 +114,9 @@ export default function Contact({ contact }: { contact: SiteViewModel['contact']
             <Reveal className="rounded-2xl overflow-hidden border border-outline-variant h-64">
               <iframe
                 className="w-full h-full"
+                title="Mapa de CLINITAXI en Vargas Fontecilla 4399, Quinta Normal"
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
                 src={contact.mapEmbedSrc}
               ></iframe>
             </Reveal>

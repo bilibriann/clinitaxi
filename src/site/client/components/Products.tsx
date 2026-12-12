@@ -30,23 +30,55 @@ export default function Products() {
               </figcaption>
             </figure>
             <div className="item-interactivo flex items-center gap-4 p-4 rounded-xl bg-surface-alt">
-              <span className="material-symbols-outlined text-primary">speed</span>
-              <span className="font-medium text-on-surface">Taxímetros certificados</span>
+              <span
+                className="material-symbols-outlined text-primary"
+                aria-hidden="true"
+              >
+                speed
+              </span>
+              <span className="font-medium text-on-surface">
+                Taxímetros certificados
+              </span>
             </div>
             <div className="item-interactivo flex items-center gap-4 p-4 rounded-xl bg-surface-alt">
-              <span className="material-symbols-outlined text-primary">build</span>
-              <span className="font-medium text-on-surface">Instalación y mantención</span>
+              <span
+                className="material-symbols-outlined text-primary"
+                aria-hidden="true"
+              >
+                build
+              </span>
+              <span className="font-medium text-on-surface">
+                Instalación y mantención
+              </span>
             </div>
             <div className="item-interactivo flex items-center gap-4 p-4 rounded-xl bg-surface-alt">
-              <span className="material-symbols-outlined text-primary">update</span>
-              <span className="font-medium text-on-surface">Actualización normativa</span>
+              <span
+                className="material-symbols-outlined text-primary"
+                aria-hidden="true"
+              >
+                update
+              </span>
+              <span className="font-medium text-on-surface">
+                Actualización normativa
+              </span>
             </div>
             <div className="item-interactivo flex items-center gap-4 p-4 rounded-xl bg-surface-alt">
-              <span className="material-symbols-outlined text-primary">settings_suggest</span>
-              <span className="font-medium text-on-surface">Repuestos originales</span>
+              <span
+                className="material-symbols-outlined text-primary"
+                aria-hidden="true"
+              >
+                settings_suggest
+              </span>
+              <span className="font-medium text-on-surface">
+                Repuestos originales
+              </span>
             </div>
           </Reveal>
-          <Reveal variante="derecha" retraso={120} className="space-y-8 order-1 lg:order-2">
+          <Reveal
+            variante="derecha"
+            retraso={120}
+            className="space-y-8 order-1 lg:order-2"
+          >
             <span className="text-primary font-label text-xs tracking-widest uppercase font-bold">
               Equipamiento
             </span>
@@ -54,21 +86,36 @@ export default function Products() {
               Nuestros productos
             </h2>
             <p className="text-primary text-lg leading-relaxed">
-              Trabajamos con taxímetros que cumplen los estándares vigentes del mercado, junto con
-              servicio de instalación, mantención y soporte para mantener sus equipos siempre al
-              día.
+              Trabajamos con taxímetros que cumplen los estándares vigentes del
+              mercado, junto con servicio de instalación, mantención y soporte
+              para mantener sus equipos siempre al día.
             </p>
             <ul className="space-y-4 text-primary">
               <li className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-primary">check_circle</span>
+                <span
+                  className="material-symbols-outlined text-primary"
+                  aria-hidden="true"
+                >
+                  check_circle
+                </span>
                 Equipos aprobados por el Ministerio de Transportes
               </li>
               <li className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-primary">check_circle</span>
+                <span
+                  className="material-symbols-outlined text-primary"
+                  aria-hidden="true"
+                >
+                  check_circle
+                </span>
                 Instalación y calibración profesional
               </li>
               <li className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-primary">check_circle</span>
+                <span
+                  className="material-symbols-outlined text-primary"
+                  aria-hidden="true"
+                >
+                  check_circle
+                </span>
                 Soporte técnico y mantención
               </li>
             </ul>

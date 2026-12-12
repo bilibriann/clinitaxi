@@ -16,5 +16,5 @@
     "allowImportingTsExtensions": true,
     "types": ["vite/client"]
   },
-  "include": ["**/*.ts", "**/*.tsx", "../site.service.ts"]
+  "include": ["**/*.ts", "**/*.tsx", "../site.service.ts", "../site.data.ts"]
 }

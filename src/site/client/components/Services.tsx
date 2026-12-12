@@ -5,7 +5,10 @@ export default function Services({ stats }: { stats: SiteViewModel['stats'] }) {
   const base = import.meta.env.BASE_URL;
 
   return (
-    <section id="servicios" className="py-24 bg-white border-b border-outline-variant/40">
+    <section
+      id="servicios"
+      className="py-24 bg-white border-b border-outline-variant/40"
+    >
       <div className="container-max mx-auto px-4 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <Reveal variante="izquierda" className="space-y-8">
@@ -16,36 +19,56 @@ export default function Services({ stats }: { stats: SiteViewModel['stats'] }) {
               Confianza construida en precisión
             </h2>
             <p className="text-on-surface-variant text-lg leading-relaxed">
-              No solo instalamos taxímetros: garantizamos equipos no adulterables, que cumplen con
-              la normativa vigente y respaldan la relación entre conductores y pasajeros.
+              No solo instalamos taxímetros: garantizamos equipos no
+              adulterables, que cumplen con la normativa vigente y respaldan la
+              relación entre conductores y pasajeros.
             </p>
             <div className="space-y-6 pt-2">
               <div className="item-interactivo group flex gap-5 items-start rounded-xl p-2 -m-2">
                 <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0 transition-colors duration-200 group-hover:bg-accent group-hover:text-on-accent">
-                  <span className="material-symbols-outlined">verified_user</span>
+                  <span
+                    className="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    verified_user
+                  </span>
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg text-on-surface mb-1">Certificación oficial</h3>
+                  <h3 className="font-bold text-lg text-on-surface mb-1">
+                    Certificación oficial
+                  </h3>
                   <p className="text-on-surface-variant">
-                    Equipos autorizados y aprobados por el Ministerio de Transportes de Chile.
+                    Equipos autorizados y aprobados por el Ministerio de
+                    Transportes de Chile.
                   </p>
                 </div>
               </div>
               <div className="item-interactivo group flex gap-5 items-start rounded-xl p-2 -m-2">
                 <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0 transition-colors duration-200 group-hover:bg-accent group-hover:text-on-accent">
-                  <span className="material-symbols-outlined">lock</span>
+                  <span
+                    className="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    lock
+                  </span>
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg text-on-surface mb-1">No adulterables</h3>
+                  <h3 className="font-bold text-lg text-on-surface mb-1">
+                    No adulterables
+                  </h3>
                   <p className="text-on-surface-variant">
-                    Tecnología que protege la integridad de la medición durante todo su ciclo de
-                    vida.
+                    Tecnología que protege la integridad de la medición durante
+                    todo su ciclo de vida.
                   </p>
                 </div>
               </div>
             </div>
           </Reveal>
-          <Reveal variante="derecha" retraso={120} className="grid grid-cols-2 gap-4">
+          <Reveal
+            variante="derecha"
+            retraso={120}
+            className="grid grid-cols-2 gap-4"
+          >
             <figure className="col-span-2 w-full max-w-xs sm:max-w-sm mx-auto space-y-3">
               {/* Mismo tratamiento que la figura de Productos: el wrapper recorta
                   el zoom del hover para que no desborde la esquina redondeada. */}
@@ -81,7 +104,10 @@ export default function Services({ stats }: { stats: SiteViewModel['stats'] }) {
               </span>
             </div>
             <div className="tarjeta-interactiva border border-transparent bg-primary rounded-2xl p-8 flex flex-col justify-center items-center text-center gap-2 col-span-2">
-              <span className="material-symbols-outlined text-accent text-3xl">
+              <span
+                className="material-symbols-outlined text-accent text-3xl"
+                aria-hidden="true"
+              >
                 workspace_premium
               </span>
               <span className="text-white font-semibold">

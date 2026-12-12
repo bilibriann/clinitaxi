@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { NavLink } from '../../site.service';
 
-export default function Header({ nav }: { nav: NavLink[] }) {
+export default function Header({
+  nav,
+  phoneHref,
+}: {
+  nav: NavLink[];
+  phoneHref: string;
+}) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -22,8 +28,16 @@ export default function Header({ nav }: { nav: NavLink[] }) {
       <nav className="container-max mx-auto px-4 md:px-12 flex items-center justify-between h-20">
         {/* El logo va en un solo color, celeste, sobre una placa navy para que se lea
             también cuando el header pasa a fondo blanco al hacer scroll. */}
-        <a href="#inicio" className="flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5">
-          <span className="material-symbols-outlined text-3xl text-celeste">local_taxi</span>
+        <a
+          href="#inicio"
+          className="flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5"
+        >
+          <span
+            className="material-symbols-outlined text-3xl text-celeste"
+            aria-hidden="true"
+          >
+            local_taxi
+          </span>
           <span className="font-wordmark italic font-bold text-2xl tracking-tight text-celeste">
             CLINITAXI
           </span>
@@ -45,7 +59,7 @@ export default function Header({ nav }: { nav: NavLink[] }) {
         </div>
         <div className="flex items-center gap-3">
           <a
-            href="tel:+56950646818"
+            href={`tel:${phoneHref}`}
             aria-label="Llamar a CLINITAXI"
             className={`md:hidden w-11 h-11 rounded-lg flex items-center justify-center transition-colors ${
               scrolled
@@ -53,7 +67,12 @@ export default function Header({ nav }: { nav: NavLink[] }) {
                 : 'bg-on-primary/15 text-on-primary hover:bg-on-primary/25'
             }`}
           >
-            <span className="material-symbols-outlined text-xl" aria-hidden="true">call</span>
+            <span
+              className="material-symbols-outlined text-xl"
+              aria-hidden="true"
+            >
+              call
+            </span>
           </a>
           <a
             href="#contacto"

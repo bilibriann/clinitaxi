@@ -14,11 +14,12 @@ export default function App() {
   return (
     <>
       <SmoothScroll />
-      <Header nav={siteData.nav} />
+      <Header nav={siteData.nav} phoneHref={siteData.contact.phoneHref} />
       <main>
         <Hero
           yearsOfExperience={siteData.stats.yearsOfExperience}
           regionsCovered={siteData.stats.regionsCovered}
+          phoneHref={siteData.contact.phoneHref}
         />
         <TrustBar yearsOfExperience={siteData.stats.yearsOfExperience} />
         <Services stats={siteData.stats} />

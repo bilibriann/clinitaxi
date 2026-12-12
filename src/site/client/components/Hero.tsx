@@ -1,9 +1,11 @@
 export default function Hero({
   yearsOfExperience,
   regionsCovered,
+  phoneHref,
 }: {
   yearsOfExperience: string;
   regionsCovered: number;
+  phoneHref: string;
 }) {
   const base = import.meta.env.BASE_URL;
 
@@ -35,7 +37,10 @@ export default function Hero({
               style={{ animationDelay: '200ms' }}
             >
               <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-1.5 font-label text-xs font-bold uppercase tracking-widest text-accent">
-                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-base"
+                  aria-hidden="true"
+                >
                   verified
                 </span>
                 Autorizado por el MTT
@@ -44,10 +49,14 @@ export default function Hero({
                 Taxímetros certificados.
               </h1>
               <p className="mt-5 text-lg lg:text-xl leading-relaxed text-black">
-                Equipos <strong className="font-bold">no adulterables</strong>, aprobados por el{' '}
-                <strong className="font-bold">Ministerio de Transportes de Chile</strong>, con más de{' '}
-                <strong className="font-bold">{yearsOfExperience} años</strong> de trayectoria y
-                cobertura a nivel nacional.
+                Equipos <strong className="font-bold">no adulterables</strong>,
+                aprobados por el{' '}
+                <strong className="font-bold">
+                  Ministerio de Transportes de Chile
+                </strong>
+                , con más de{' '}
+                <strong className="font-bold">{yearsOfExperience} años</strong>{' '}
+                de trayectoria y cobertura a nivel nacional.
               </p>
             </div>
             <div
@@ -55,7 +64,7 @@ export default function Hero({
               style={{ animationDelay: '560ms' }}
             >
               <a
-                href="tel:+56950646818"
+                href={`tel:${phoneHref}`}
                 className="lg:hidden bg-accent text-on-accent px-8 py-4 rounded-lg font-bold hover:brightness-110 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30 active:scale-95 active:translate-y-0 transition-all duration-200 text-base flex items-center gap-2"
               >
                 <span

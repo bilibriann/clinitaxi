@@ -224,7 +224,7 @@ export default function Coverage({ regions }: { regions: Region[] }) {
                 );
               })}
             </svg>
-  
+
             {placed.map((p) => (
               <div
                 key={p.region.name}

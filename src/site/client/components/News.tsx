@@ -21,15 +21,19 @@ export default function News() {
               Nuevos requisitos de certificación para taxímetros
             </h3>
             <p className="text-on-surface-variant leading-relaxed">
-              Muchos equipos actualmente en circulación superan los 25 años desde su acreditación.
-              Te ayudamos a mantener tu taxímetro al día con la normativa vigente.
+              Muchos equipos actualmente en circulación superan los 25 años
+              desde su acreditación. Te ayudamos a mantener tu taxímetro al día
+              con la normativa vigente.
             </p>
             <a
               href="#contacto"
               className="group inline-flex items-center gap-1 text-primary font-semibold mt-5 hover:text-accent transition-colors"
             >
               Consultar por mi equipo
-              <span className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1">
+              <span
+                className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
                 arrow_forward
               </span>
             </a>
