@@ -1,8 +1,12 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 
-// El sitio se publica estático (GitHub Pages), así que no hay backend que reciba el
-// formulario: al enviarlo se valida en el navegador y se abre el cliente de correo
-// con el mensaje ya armado hacia `email`.
+// El sitio se publica estático (GitHub Pages), así que el envío lo recibe Web3Forms
+// y lo reenvía por correo al buzón asociado a la access key. Mientras la key no esté
+// configurada (VITE_WEB3FORMS_ACCESS_KEY al compilar), el formulario abre el cliente
+// de correo del visitante con el mensaje armado hacia `email`, como antes.
+
+const ENDPOINT = 'https://api.web3forms.com/submit';
+const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
 
 const MOTIVOS = [
   'Cotización de taxímetro',
@@ -33,7 +37,7 @@ type Campos = {
   mensaje: string;
 };
 type Errores = Partial<Record<keyof Campos, string>>;
-type Estado = 'editando' | 'enviado' | 'bloqueado';
+type Estado = 'editando' | 'enviando' | 'enviado' | 'abierto' | 'bloqueado' | 'error';
 
 const VACIO: Campos = {
   nombre: '',
@@ -83,7 +87,8 @@ export default function ContactForm({ email }: { email: string }) {
   const [campos, setCampos] = useState<Campos>(VACIO);
   const [errores, setErrores] = useState<Errores>({});
   const [estado, setEstado] = useState<Estado>('editando');
-  const [trampa, setTrampa] = useState('');
+  const [trampa, setTrampa] = useState(false);
+  const [mensajeError, setMensajeError] = useState('');
   const montadoEn = useRef(Date.now());
 
   const cambiar =
@@ -91,20 +96,12 @@ export default function ContactForm({ email }: { email: string }) {
     (ev: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       setCampos((c) => ({ ...c, [campo]: ev.target.value }));
       if (errores[campo]) setErrores((e) => ({ ...e, [campo]: undefined }));
+      if (estado === 'error') setEstado('editando');
     };
 
-  const enviar = (ev: FormEvent<HTMLFormElement>) => {
+  const enviar = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
-
-    // Honeypot y envío demasiado rápido: típico de bots. Se finge éxito para no darles pistas.
-    if (trampa || Date.now() - montadoEn.current < TIEMPO_MINIMO_MS) {
-      setEstado('enviado');
-      return;
-    }
-    if (Date.now() - ultimoEnvio() < ESPERA_ENTRE_ENVIOS_MS) {
-      setEstado('bloqueado');
-      return;
-    }
+    if (estado === 'enviando') return;
 
     const encontrados = validar(campos);
     setErrores(encontrados);
@@ -114,50 +111,113 @@ export default function ContactForm({ email }: { email: string }) {
       return;
     }
 
-    const cuerpo = [
-      `Nombre: ${campos.nombre.trim()}`,
-      `Correo: ${campos.email.trim()}`,
-      campos.telefono.trim() && `Teléfono: ${campos.telefono.trim()}`,
-      '',
-      campos.mensaje.trim(),
-    ]
-      .filter((linea) => linea !== '')
-      .join('\n');
-    const asunto = `[Web] ${campos.motivo} - ${campos.nombre.trim()}`;
-
-    try {
-      localStorage.setItem(CLAVE_ULTIMO_ENVIO, String(Date.now()));
-    } catch {
-      /* sin almacenamiento: se omite el límite de reenvío */
+    // Filtros antibot. Nunca se finge el éxito: si un filtro se equivoca con una
+    // persona, debe saber que su mensaje no salió. Lo escrito se conserva.
+    if (trampa || Date.now() - montadoEn.current < TIEMPO_MINIMO_MS) {
+      setMensajeError('Tu mensaje no se envió. Espera unos segundos e intenta nuevamente.');
+      setEstado('error');
+      return;
     }
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-    setEstado('enviado');
+    if (Date.now() - ultimoEnvio() < ESPERA_ENTRE_ENVIOS_MS) {
+      setEstado('bloqueado');
+      return;
+    }
+
+    const nombre = campos.nombre.trim();
+    const correo = campos.email.trim();
+    const telefono = campos.telefono.trim();
+    const mensaje = campos.mensaje.trim();
+    const asunto = `[Web] ${campos.motivo} - ${nombre}`;
+
+    const registrarEnvio = () => {
+      try {
+        localStorage.setItem(CLAVE_ULTIMO_ENVIO, String(Date.now()));
+      } catch {
+        /* sin almacenamiento: se omite el límite de reenvío */
+      }
+    };
+
+    if (!ACCESS_KEY) {
+      const cuerpo = [
+        `Nombre: ${nombre}`,
+        `Correo: ${correo}`,
+        telefono && `Teléfono: ${telefono}`,
+        '',
+        mensaje,
+      ]
+        .filter((linea) => linea !== '')
+        .join('\n');
+      registrarEnvio();
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      setEstado('abierto');
+      return;
+    }
+
+    const datos = new FormData();
+    datos.append('access_key', ACCESS_KEY);
+    datos.append('subject', asunto);
+    datos.append('from_name', 'Sitio web CLINITAXI');
+    datos.append('nombre', nombre);
+    datos.append('email', correo);
+    datos.append('replyto', correo);
+    if (telefono) datos.append('telefono', telefono);
+    datos.append('motivo', campos.motivo);
+    datos.append('mensaje', mensaje);
+
+    setEstado('enviando');
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        body: datos,
+        headers: { Accept: 'application/json' },
+      });
+      const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
+      if (!res.ok || json?.success === false) throw new Error('envío rechazado');
+      registrarEnvio();
+      setEstado('enviado');
+    } catch {
+      setMensajeError(
+        `No se pudo enviar el mensaje. Intenta nuevamente o escríbenos directamente a ${email}.`,
+      );
+      setEstado('error');
+    }
   };
 
-  if (estado !== 'editando') {
+  const reiniciar = () => {
+    setCampos(VACIO);
+    setEstado('editando');
+    montadoEn.current = Date.now();
+  };
+
+  if (estado === 'enviado' || estado === 'abierto' || estado === 'bloqueado') {
+    const textos = {
+      enviado: {
+        icono: 'mark_email_read',
+        titulo: '¡Gracias por escribirnos!',
+        texto: 'Recibimos tu mensaje y te responderemos a la brevedad.',
+      },
+      abierto: {
+        icono: 'mark_email_read',
+        titulo: '¡Gracias por escribirnos!',
+        texto: `Se abrió tu aplicación de correo con el mensaje listo. Si no se abrió, escríbenos directamente a ${email}.`,
+      },
+      bloqueado: {
+        icono: 'hourglass_top',
+        titulo: 'Espera un momento',
+        texto: 'Ya enviaste un mensaje hace poco. Intenta nuevamente en un minuto.',
+      },
+    }[estado];
     return (
       <div className="space-y-4 text-center py-10" role="status">
-        <span className="material-symbols-outlined text-5xl text-accent">
-          {estado === 'enviado' ? 'mark_email_read' : 'hourglass_top'}
-        </span>
-        <h3 className="text-2xl font-bold text-black">
-          {estado === 'enviado' ? '¡Gracias por escribirnos!' : 'Espera un momento'}
-        </h3>
-        <p className="text-on-surface-variant">
-          {estado === 'enviado'
-            ? `Se abrió tu aplicación de correo con el mensaje listo. Si no se abrió, escríbenos directamente a ${email}.`
-            : 'Ya enviaste un mensaje hace poco. Intenta nuevamente en un minuto.'}
-        </p>
+        <span className="material-symbols-outlined text-5xl text-accent">{textos.icono}</span>
+        <h3 className="text-2xl font-bold text-black">{textos.titulo}</h3>
+        <p className="text-on-surface-variant">{textos.texto}</p>
         <button
           type="button"
-          onClick={() => {
-            setCampos(VACIO);
-            setEstado('editando');
-            montadoEn.current = Date.now();
-          }}
+          onClick={estado === 'bloqueado' ? () => setEstado('editando') : reiniciar}
           className="font-bold text-accent hover:underline"
         >
-          Enviar otro mensaje
+          {estado === 'bloqueado' ? 'Volver al formulario' : 'Enviar otro mensaje'}
         </button>
       </div>
     );
@@ -175,7 +235,7 @@ export default function ContactForm({ email }: { email: string }) {
   });
 
   return (
-    <form className="space-y-6" onSubmit={enviar} noValidate>
+    <form className="space-y-6" onSubmit={(ev) => void enviar(ev)} noValidate>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
           <label htmlFor="contacto-nombre" className={claseLabel}>
@@ -281,25 +341,32 @@ export default function ContactForm({ email }: { email: string }) {
         </div>
       </div>
 
-      {/* Honeypot: oculto para personas, los bots suelen rellenarlo. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
-        <label htmlFor="contacto-sitio">No completar este campo</label>
-        <input
-          id="contacto-sitio"
-          name="sitio_web"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={trampa}
-          onChange={(ev) => setTrampa(ev.target.value)}
-        />
-      </div>
+      {/* Campo trampa: una persona no lo ve ni llega a él con el teclado; un bot que
+          rellena todo, sí. Web3Forms reconoce botcheck como trampa. Su nombre no es
+          uno que el autocompletado del navegador rellene. */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        tabIndex={-1}
+        aria-hidden="true"
+        autoComplete="off"
+        checked={trampa}
+        onChange={(ev) => setTrampa(ev.target.checked)}
+        className="sr-only"
+      />
+
+      {estado === 'error' && (
+        <p role="alert" className="text-sm text-error text-center">
+          {mensajeError}
+        </p>
+      )}
 
       <button
         type="submit"
-        className="w-full bg-primary text-on-primary py-4 rounded-lg font-bold hover:bg-primary-container hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] active:translate-y-0 transition-all duration-200"
+        disabled={estado === 'enviando'}
+        className="w-full disabled:opacity-60 disabled:cursor-wait bg-primary text-on-primary py-4 rounded-lg font-bold hover:bg-primary-container hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] active:translate-y-0 transition-all duration-200"
       >
-        Enviar mensaje
+        {estado === 'enviando' ? 'Enviando…' : 'Enviar mensaje'}
       </button>
       <p className="text-xs text-on-surface-variant text-center">* Campos obligatorios</p>
     </form>

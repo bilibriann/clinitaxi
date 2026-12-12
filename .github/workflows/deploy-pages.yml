@@ -32,6 +32,10 @@ jobs:
 
       - name: Build client
         run: npm run build:client
+        env:
+          # Secret del repositorio (Settings > Secrets and variables > Actions).
+          # Sin él, el formulario de contacto abre el cliente de correo del visitante.
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
