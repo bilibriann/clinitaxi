@@ -20,13 +20,12 @@ export default function Header({ nav }: { nav: NavLink[] }) {
       }`}
     >
       <nav className="container-max mx-auto px-4 md:px-12 flex items-center justify-between h-20">
-        {/* El logo va sobre una placa navy para que "CLINI" en blanco se lea
+        {/* El logo va en un solo color, celeste, sobre una placa navy para que se lea
             también cuando el header pasa a fondo blanco al hacer scroll. */}
         <a href="#inicio" className="flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5">
           <span className="material-symbols-outlined text-3xl text-celeste">local_taxi</span>
-          <span className="font-wordmark italic font-bold text-2xl tracking-tight">
-            <span className="text-white">CLINI</span>
-            <span className="text-celeste">TAXI</span>
+          <span className="font-wordmark italic font-bold text-2xl tracking-tight text-celeste">
+            CLINITAXI
           </span>
         </a>
         <div className="hidden md:flex gap-8 items-center">

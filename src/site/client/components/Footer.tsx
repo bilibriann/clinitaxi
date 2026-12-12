@@ -13,10 +13,7 @@ export default function Footer({ contact, yearsOfExperience }: FooterProps) {
         <Reveal className="space-y-4">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-celeste text-2xl">local_taxi</span>
-            <span className="font-wordmark italic font-bold text-xl">
-              <span className="text-white">CLINI</span>
-              <span className="text-celeste">TAXI</span>
-            </span>
+            <span className="font-wordmark italic font-bold text-xl text-celeste">CLINITAXI</span>
           </div>
           <p className="text-white/60 text-sm leading-relaxed">
             Taxímetros certificados y no adulterables, con más de {yearsOfExperience} años de

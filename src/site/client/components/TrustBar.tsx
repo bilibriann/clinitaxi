@@ -2,7 +2,7 @@ import Reveal from './Reveal';
 
 export default function TrustBar({ yearsOfExperience }: { yearsOfExperience: string }) {
   const items = [
-    { icon: 'gavel', label: 'Aprobados por el MTT' },
+    { icon: 'gavel', label: 'Autorizado por el MTT' },
     { icon: 'history', label: `+${yearsOfExperience} años de trayectoria` },
     { icon: 'public', label: 'Cobertura nacional' },
     { icon: 'support_agent', label: 'Atención personalizada' },

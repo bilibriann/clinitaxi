@@ -38,7 +38,7 @@ export default function Hero({
                 <span className="material-symbols-outlined text-base" aria-hidden="true">
                   verified
                 </span>
-                Aprobados por el MTT
+                Autorizado por el MTT
               </span>
               <h1 className="mt-5 text-5xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight text-black">
                 Taxímetros certificados.
