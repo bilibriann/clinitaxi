@@ -13,12 +13,12 @@ export default function Footer({ contact, yearsOfExperience }: FooterProps) {
         <Reveal className="space-y-4">
           <div className="flex items-center gap-2">
             <span
-              className="material-symbols-outlined text-celeste text-2xl"
+              className="material-symbols-outlined text-white text-2xl"
               aria-hidden="true"
             >
               local_taxi
             </span>
-            <span className="font-wordmark italic font-bold text-xl text-celeste">
+            <span className="font-wordmark italic font-bold text-xl text-white">
               CLINITAXI
             </span>
           </div>

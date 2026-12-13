@@ -28,19 +28,19 @@ export default function Header({
     >
       <BarraProgreso />
       <nav className="container-max mx-auto px-4 md:px-12 flex items-center justify-between h-20">
-        {/* El logo va en un solo color, celeste, sobre una placa navy para que se lea
+        {/* El logo va en un solo color, blanco, sobre una placa navy para que se lea
             también cuando el header pasa a fondo blanco al hacer scroll. */}
         <a
           href="#inicio"
           className="flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5"
         >
           <span
-            className="material-symbols-outlined text-3xl text-celeste"
+            className="material-symbols-outlined text-3xl text-white"
             aria-hidden="true"
           >
             local_taxi
           </span>
-          <span className="font-wordmark italic font-bold text-2xl tracking-tight text-celeste">
+          <span className="font-wordmark italic font-bold text-2xl tracking-tight text-white">
             CLINITAXI
           </span>
         </a>
