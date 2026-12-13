@@ -241,7 +241,7 @@ export default function ContactForm({ email }: { email: string }) {
           onClick={
             estado === 'bloqueado' ? () => setEstado('editando') : reiniciar
           }
-          className="font-bold text-accent hover:underline"
+          className="subrayado-crece font-bold text-accent"
         >
           {estado === 'bloqueado'
             ? 'Volver al formulario'
@@ -392,7 +392,7 @@ export default function ContactForm({ email }: { email: string }) {
       <button
         type="submit"
         disabled={estado === 'enviando'}
-        className="w-full disabled:opacity-60 disabled:cursor-wait bg-primary text-on-primary py-4 rounded-lg font-bold hover:bg-primary-container hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] active:translate-y-0 transition-all duration-200"
+        className="boton w-full disabled:opacity-60 disabled:cursor-wait bg-primary text-on-primary py-4 rounded-lg font-bold hover:bg-primary-container"
       >
         {estado === 'enviando' ? 'Enviando…' : 'Enviar mensaje'}
       </button>

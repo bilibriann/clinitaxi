@@ -11,10 +11,13 @@ export default function Products() {
             variante="izquierda"
             className="order-2 lg:order-1 bg-white rounded-2xl p-10 shadow-[0_4px_24px_rgba(12,63,126,0.08)] space-y-6"
           >
-            <figure className="space-y-3">
+            <figure data-hover-grupo className="space-y-3">
               {/* Wrapper con overflow oculto: contiene el zoom lento de la
                   imagen en hover sin desbordar la esquina redondeada. */}
-              <div className="group overflow-hidden rounded-xl shadow-[0_4px_24px_rgba(12,63,126,0.12)]">
+              <Reveal
+                variante="foto"
+                className="overflow-hidden rounded-xl shadow-[0_4px_24px_rgba(12,63,126,0.12)] bg-white"
+              >
                 <img
                   src={`${base}images/taximetro-01.svg`}
                   width={442}
@@ -22,9 +25,9 @@ export default function Products() {
                   loading="lazy"
                   decoding="async"
                   alt="Taxímetro CLINITAXI con pantalla LED encendida e impresora"
-                  className="w-full transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  className="foto-zoom w-full"
                 />
-              </div>
+              </Reveal>
               <figcaption className="text-sm text-on-surface-variant">
                 Taxímetro certificado modelo Metrix-F185.
               </figcaption>
@@ -76,7 +79,7 @@ export default function Products() {
           </Reveal>
           <Reveal
             variante="derecha"
-            retraso={120}
+            retraso={80}
             className="space-y-8 order-1 lg:order-2"
           >
             <span className="text-primary font-label text-xs tracking-widest uppercase font-bold">
@@ -121,11 +124,11 @@ export default function Products() {
             </ul>
             <a
               href="#contacto"
-              className="group inline-flex items-center gap-2 bg-accent text-on-accent px-8 py-4 rounded-lg font-bold hover:brightness-110 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30 active:scale-95 active:translate-y-0 transition-all duration-200"
+              className="boton inline-flex items-center gap-2 bg-accent hover:bg-accent-container text-on-accent px-8 py-4 rounded-lg font-bold"
             >
               Solicitar información
               <span
-                className="material-symbols-outlined text-lg transition-transform duration-300 group-hover:translate-x-1"
+                className="material-symbols-outlined boton-flecha text-lg"
                 aria-hidden="true"
               >
                 arrow_forward

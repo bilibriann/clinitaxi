@@ -89,7 +89,7 @@ export default function Footer({ contact, yearsOfExperience }: FooterProps) {
               </span>{' '}
               <a
                 href={`tel:${contact.phoneHref}`}
-                className="hover:text-white transition-colors"
+                className="subrayado-crece hover:text-white"
               >
                 {contact.phone}
               </a>
@@ -103,7 +103,7 @@ export default function Footer({ contact, yearsOfExperience }: FooterProps) {
               </span>{' '}
               <a
                 href={`mailto:${contact.email}`}
-                className="hover:text-white transition-colors"
+                className="subrayado-crece hover:text-white"
               >
                 {contact.email}
               </a>
@@ -117,7 +117,7 @@ export default function Footer({ contact, yearsOfExperience }: FooterProps) {
               </span>{' '}
               <a
                 href={`https://${contact.website}`}
-                className="hover:text-white transition-colors"
+                className="subrayado-crece hover:text-white"
               >
                 {contact.website}
               </a>

@@ -9,11 +9,13 @@ import News from './components/News';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SmoothScroll from './components/SmoothScroll';
+import FocoCursor from './components/FocoCursor';
 
 export default function App() {
   return (
     <>
       <SmoothScroll />
+      <FocoCursor />
       <Header nav={siteData.nav} phoneHref={siteData.contact.phoneHref} />
       <main>
         <Hero

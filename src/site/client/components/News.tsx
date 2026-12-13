@@ -12,7 +12,7 @@ export default function News() {
             Últimas novedades
           </h2>
         </Reveal>
-        <Reveal retraso={120}>
+        <Reveal retraso={80}>
           <div className="tarjeta-interactiva border border-transparent bg-white rounded-2xl p-8 md:p-10 shadow-[0_4px_24px_rgba(12,63,126,0.08)] max-w-3xl">
             <span className="font-label text-xs text-on-surface-variant uppercase tracking-wider">
               Septiembre 2024
@@ -27,7 +27,7 @@ export default function News() {
             </p>
             <a
               href="#contacto"
-              className="group inline-flex items-center gap-1 text-primary font-semibold mt-5 hover:text-accent transition-colors"
+              className="subrayado-crece group inline-flex items-center gap-1 pb-1 text-primary font-semibold mt-5 hover:text-accent"
             >
               Consultar por mi equipo
               <span

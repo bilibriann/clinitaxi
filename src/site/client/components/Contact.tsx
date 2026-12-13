@@ -10,17 +10,17 @@ export default function Contact({
   const base = import.meta.env.BASE_URL;
   return (
     <section id="contacto" className="relative overflow-hidden py-24 bg-white">
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          backgroundImage: `url(${base}images/hero-background.png)`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'bottom left',
-          backgroundRepeat: 'no-repeat',
-          transform: 'scaleY(-1)',
-        }}
-      />
+      {/* Mismo fondo del inicio, volteado, con el mismo acercamiento. */}
+      <Reveal
+        variante="foto-fondo"
+        className="absolute inset-0 overflow-hidden pointer-events-none -scale-y-100"
+      >
+        <img
+          src={`${base}images/hero-background.png`}
+          alt=""
+          className="h-full w-full origin-bottom-left object-cover object-left-bottom"
+        />
+      </Reveal>
       <div className="container-max mx-auto px-4 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           <div className="space-y-10">
@@ -44,7 +44,7 @@ export default function Contact({
                   </div>
                   <a
                     href={`tel:${contact.phoneHref}`}
-                    className="font-semibold text-black hover:text-accent transition-colors"
+                    className="subrayado-crece font-semibold text-black hover:text-accent"
                   >
                     {contact.phone}
                   </a>
@@ -87,7 +87,7 @@ export default function Contact({
                   </div>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="font-semibold text-black hover:text-accent transition-colors"
+                    className="subrayado-crece font-semibold text-black hover:text-accent"
                   >
                     {contact.email}
                   </a>
@@ -103,7 +103,7 @@ export default function Contact({
                   </div>
                   <a
                     href={`https://${contact.website}`}
-                    className="font-semibold text-black hover:text-accent transition-colors"
+                    className="subrayado-crece font-semibold text-black hover:text-accent"
                   >
                     {contact.website}
                   </a>

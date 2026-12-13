@@ -66,13 +66,19 @@ export default function Services({ stats }: { stats: SiteViewModel['stats'] }) {
           </Reveal>
           <Reveal
             variante="derecha"
-            retraso={120}
+            retraso={80}
             className="grid grid-cols-2 gap-4"
           >
-            <figure className="col-span-2 w-full max-w-xs sm:max-w-sm mx-auto space-y-3">
+            <figure
+              data-hover-grupo
+              className="col-span-2 w-full max-w-xs sm:max-w-sm mx-auto space-y-3"
+            >
               {/* Mismo tratamiento que la figura de Productos: el wrapper recorta
                   el zoom del hover para que no desborde la esquina redondeada. */}
-              <div className="group overflow-hidden rounded-2xl shadow-[0_4px_24px_rgba(12,63,126,0.12)]">
+              <Reveal
+                variante="foto"
+                className="overflow-hidden rounded-2xl shadow-[0_4px_24px_rgba(12,63,126,0.12)] bg-white"
+              >
                 <img
                   src={`${base}images/taximetro-02.svg`}
                   width={566}
@@ -80,9 +86,9 @@ export default function Services({ stats }: { stats: SiteViewModel['stats'] }) {
                   loading="lazy"
                   decoding="async"
                   alt="Placa electrónica del taxímetro CLINITAXI con la leyenda Hecho en Chile por Clinitaxi"
-                  className="w-full aspect-[4/3] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  className="foto-zoom w-full aspect-[4/3] object-cover object-top"
                 />
-              </div>
+              </Reveal>
               <figcaption className="text-sm text-on-surface-variant">
                 Electrónica diseñada y fabricada en Chile por CLINITAXI.
               </figcaption>

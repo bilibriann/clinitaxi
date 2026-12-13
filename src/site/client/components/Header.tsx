@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { NavLink } from '../../site.service';
+import BarraProgreso from './BarraProgreso';
 
 export default function Header({
   nav,
@@ -25,6 +26,7 @@ export default function Header({
           : 'bg-primary/95 border-white/10'
       }`}
     >
+      <BarraProgreso />
       <nav className="container-max mx-auto px-4 md:px-12 flex items-center justify-between h-20">
         {/* El logo va en un solo color, celeste, sobre una placa navy para que se lea
             también cuando el header pasa a fondo blanco al hacer scroll. */}
@@ -61,7 +63,7 @@ export default function Header({
           <a
             href={`tel:${phoneHref}`}
             aria-label="Llamar a CLINITAXI"
-            className={`md:hidden w-11 h-11 rounded-lg flex items-center justify-center transition-colors ${
+            className={`boton md:hidden w-11 h-11 rounded-lg flex items-center justify-center ${
               scrolled
                 ? 'bg-primary/10 text-primary hover:bg-primary/20'
                 : 'bg-on-primary/15 text-on-primary hover:bg-on-primary/25'
@@ -76,7 +78,7 @@ export default function Header({
           </a>
           <a
             href="#contacto"
-            className="bg-accent text-on-accent px-5 py-2.5 rounded-lg font-semibold text-sm hover:brightness-110 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/25 active:scale-95 active:translate-y-0 transition-all duration-200"
+            className="boton bg-accent text-on-accent px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-accent-container"
           >
             Contáctanos
           </a>

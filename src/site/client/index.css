@@ -12,6 +12,8 @@
   /* Medium blue accent for CTAs and highlights, matching the pendón's "TAXÍMETROS" blue */
   --color-accent: #1c6fd8;
   --color-on-accent: #ffffff;
+  /* Hover de los botones de acento */
+  --color-accent-container: #185fb9;
 
   /* Lighter blue, used for gradients and secondary highlights */
   --color-cool: #3f93e8;
@@ -146,43 +148,169 @@
     background: linear-gradient(135deg, var(--color-accent), var(--color-cool));
   }
 
-  /* ─── Scroll reveal (lo activa el componente Reveal) ─── */
+  /* ─── Scroll reveal (lo activa el componente Reveal) ───
+     Corto y sin rebote: el bloque aparece, no se desliza. */
   .al-ver,
   .al-ver-izq,
-  .al-ver-der {
+  .al-ver-der,
+  .al-ver-enfoque {
     opacity: 0;
     transition:
-      opacity 0.65s ease,
-      transform 0.65s ease;
+      opacity 0.45s ease-out,
+      transform 0.45s ease-out;
   }
 
   .al-ver {
-    transform: translateY(36px);
+    transform: translateY(12px);
   }
 
   .al-ver-izq {
-    transform: translateX(-36px);
+    transform: translateX(-12px);
   }
 
   .al-ver-der {
-    transform: translateX(36px);
+    transform: translateX(12px);
+  }
+
+  /* De desenfocado a nítido: más larga porque el cambio es más fino. */
+  .al-ver-enfoque {
+    transform: translateY(8px);
+    filter: blur(8px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* En pantallas angostas un desplazamiento lateral asomaría fuera del
+     viewport y crearía scroll horizontal: ahí entran desde abajo. */
+  @media (max-width: 1023px) {
+    .al-ver-izq,
+    .al-ver-der {
+      transform: translateY(12px);
+    }
   }
 
   .al-ver.visible,
   .al-ver-izq.visible,
-  .al-ver-der.visible {
+  .al-ver-der.visible,
+  .al-ver-enfoque.visible {
     opacity: 1;
-    transform: translate(0, 0);
+    transform: none;
+    filter: none;
   }
 
-  /* En pantallas angostas los bloques ocupan todo el ancho: un desplazamiento
-     lateral de 36px asomaría fuera del viewport y crearía scroll horizontal.
-     Ahí las tres variantes entran desde abajo. */
-  @media (max-width: 1023px) {
-    .al-ver-izq,
-    .al-ver-der {
-      transform: translateY(36px);
+  /* ─── Fotos: acercamiento al aparecer ───
+     `foto` crece de 90% a 100% dentro de su marco; `foto-fondo`, que cubre una
+     sección, de 100% a 108% para no dejar ver el borde. Usan la propiedad
+     `scale` y no `transform` para no pisar el zoom de hover de .foto-zoom. */
+  .al-ver-foto img {
+    scale: 0.9;
+    transition:
+      scale 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .al-ver-foto.visible img {
+    scale: 1;
+  }
+
+  .al-ver-foto-fondo img {
+    transition: scale 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .al-ver-foto-fondo.visible img {
+    scale: 1.08;
+  }
+
+  /* ─── Zoom de foto en hover: de la foto o de su bloque [data-hover-grupo].
+     El marco padre recorta con overflow. ─── */
+  .foto-zoom {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .foto-zoom:hover,
+    [data-hover-grupo]:hover .foto-zoom {
+      transform: scale(1.05);
     }
+  }
+
+  /* ─── Brillo que sigue al cursor (posición: componente FocoCursor) ───
+     En z-index -1: sobre la foto de fondo (-z-10) y bajo el contenido. */
+  .foco-cursor {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .foco-cursor::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.1),
+      transparent 60%
+    );
+    transition: opacity 0.4s ease-out;
+  }
+
+  @media (hover: hover) {
+    .foco-cursor:hover::after {
+      opacity: 1;
+    }
+  }
+
+  /* ─── Botones: en hover cambia el tono (hover:bg-* en cada uno) y la flecha
+     avanza 4px; al presionar, el botón se encoge apenas. ─── */
+  .boton {
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease,
+      scale 0.15s ease;
+  }
+
+  .boton:active {
+    scale: 0.97;
+  }
+
+  .boton-flecha {
+    transition: transform 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .boton:hover .boton-flecha {
+      transform: translateX(4px);
+    }
+  }
+
+  /* ─── Enlaces de texto: subrayado que crece de izquierda a derecha sobre una
+     regla tenue que ya avisa que es un enlace. ─── */
+  .subrayado-crece {
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(
+        color-mix(in srgb, currentColor 30%, transparent),
+        color-mix(in srgb, currentColor 30%, transparent)
+      );
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size:
+      0% 1.5px,
+      100% 1.5px;
+    transition:
+      color 0.15s ease,
+      background-size 0.35s ease-out;
+  }
+
+  .subrayado-crece:hover,
+  .subrayado-crece:focus-visible {
+    background-size:
+      100% 1.5px,
+      100% 1.5px;
   }
 
   /* ─── Hover de tarjeta: levantar + sombra ─── */
@@ -273,41 +401,7 @@
     border-radius: 9999px;
   }
 
-  /* ─── Hero: fondo con zoom-out cinematográfico ─── */
-  @keyframes heroFondo {
-    from {
-      opacity: 0;
-      transform: scale(1.06) translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
-  .hero-fondo {
-    animation: heroFondo 2.2s ease-out both;
-  }
-
-  /* ─── Hero: entrada escalonada de elementos ─── */
-  @keyframes elementoEntrada {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .elemento-entrada {
-    animation: elementoEntrada 1s ease-out both;
-  }
-
-  /* Variante sin desplazamiento: para texto medido por AdaptiveText, que
-     resuelve el color de cada palabra según el píxel del fondo bajo su
-     centro. Un translate durante la medición lo haría fallar. */
+  /* ─── Aparición simple por opacidad ─── */
   @keyframes elementoAparece {
     from {
       opacity: 0;
@@ -354,14 +448,38 @@
   @media (prefers-reduced-motion: reduce) {
     .al-ver,
     .al-ver-izq,
-    .al-ver-der {
+    .al-ver-der,
+    .al-ver-enfoque {
       opacity: 1;
       transform: none;
+      filter: none;
       transition: none;
     }
 
-    .hero-fondo,
-    .elemento-entrada,
+    .al-ver-foto img,
+    .al-ver-foto-fondo.visible img {
+      scale: none;
+      transition: none;
+    }
+
+    .foto-zoom:hover,
+    [data-hover-grupo]:hover .foto-zoom,
+    .boton:hover .boton-flecha {
+      transform: none;
+    }
+
+    .boton:active {
+      scale: none;
+    }
+
+    .foco-cursor::after {
+      display: none;
+    }
+
+    .subrayado-crece {
+      transition: none;
+    }
+
     .elemento-aparece {
       animation: none;
       opacity: 1;

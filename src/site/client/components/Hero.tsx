@@ -1,3 +1,5 @@
+import Reveal from './Reveal';
+
 export default function Hero({
   yearsOfExperience,
   regionsCovered,
@@ -12,30 +14,28 @@ export default function Hero({
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden pt-40 pb-28 md:pt-48 md:pb-36"
+      data-foco
+      className="foco-cursor overflow-hidden pt-40 pb-28 md:pt-48 md:pb-36"
     >
-      {/* El fondo vive en su propia capa para poder animarlo (zoom-out
-          cinematográfico) sin mover el contenido. */}
-      <div
-        aria-hidden="true"
-        className="hero-fondo absolute inset-0"
-        style={{
-          backgroundImage: `url(${base}images/hero-background.png)`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'bottom left',
-          backgroundRepeat: 'no-repeat',
-        }}
-      />
+      {/* El fondo se acerca lento al cargar; el contenedor recorta el 108%.
+          Crece desde la esquina del encuadre para no mover el swoosh. */}
+      <Reveal
+        variante="foto-fondo"
+        className="absolute inset-0 -z-10 overflow-hidden"
+      >
+        <img
+          src={`${base}images/hero-background.png`}
+          alt=""
+          className="h-full w-full origin-bottom-left object-cover object-left-bottom"
+        />
+      </Reveal>
 
       <div className="container-max relative z-10 mx-auto px-4 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
+          <Reveal variante="enfoque" className="space-y-8">
             {/* Tarjeta blanca: el texto va en negro y se lee igual sobre la
                 franja navy que sobre el blanco del swoosh. */}
-            <div
-              className="elemento-aparece relative max-w-xl rounded-3xl bg-white/95 p-7 md:p-9 shadow-2xl shadow-black/30 border-l-8 border-accent"
-              style={{ animationDelay: '200ms' }}
-            >
+            <div className="relative max-w-xl rounded-3xl bg-white/95 p-7 md:p-9 shadow-2xl shadow-black/30 border-l-8 border-accent">
               <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-1.5 font-label text-xs font-bold uppercase tracking-widest text-accent">
                 <span
                   className="material-symbols-outlined text-base"
@@ -59,13 +59,10 @@ export default function Hero({
                 de trayectoria y cobertura a nivel nacional.
               </p>
             </div>
-            <div
-              className="elemento-entrada flex flex-wrap gap-4 pt-2"
-              style={{ animationDelay: '560ms' }}
-            >
+            <div className="flex flex-wrap gap-4 pt-2">
               <a
                 href={`tel:${phoneHref}`}
-                className="lg:hidden bg-accent text-on-accent px-8 py-4 rounded-lg font-bold hover:brightness-110 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30 active:scale-95 active:translate-y-0 transition-all duration-200 text-base flex items-center gap-2"
+                className="boton lg:hidden bg-accent hover:bg-accent-container text-on-accent px-8 py-4 rounded-lg font-bold text-base flex items-center gap-2"
               >
                 <span
                   className="material-symbols-outlined text-lg"
@@ -77,11 +74,11 @@ export default function Hero({
               </a>
               <a
                 href="#productos"
-                className="group hidden lg:inline-flex items-center gap-2 bg-accent text-on-accent px-8 py-4 rounded-lg font-bold hover:brightness-110 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30 active:scale-95 active:translate-y-0 transition-all duration-200 text-base"
+                className="boton hidden lg:inline-flex items-center gap-2 bg-accent hover:bg-accent-container text-on-accent px-8 py-4 rounded-lg font-bold text-base"
               >
                 Ver Productos
                 <span
-                  className="material-symbols-outlined text-lg transition-transform duration-300 group-hover:translate-x-1"
+                  className="material-symbols-outlined boton-flecha text-lg"
                   aria-hidden="true"
                 >
                   arrow_forward
@@ -89,29 +86,31 @@ export default function Hero({
               </a>
               <a
                 href="#contacto"
-                className="bg-white border-2 border-outline text-primary px-8 py-4 rounded-lg font-bold hover:bg-surface-alt hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-lg active:scale-95 active:translate-y-0 transition-all duration-200 text-base"
+                className="boton bg-white border-2 border-outline text-primary px-8 py-4 rounded-lg font-bold hover:bg-surface-alt text-base"
               >
                 Contáctanos
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div
-            className="elemento-entrada hidden lg:flex justify-end"
-            style={{ animationDelay: '700ms' }}
-          >
-            <div className="group relative w-full max-w-xl">
-              <img
-                src={`${base}images/taximetro.jpg`}
-                srcSet={`${base}images/taximetro-800.jpg 800w, ${base}images/taximetro.jpg 1600w`}
-                sizes="(min-width: 1280px) 576px, 45vw"
-                width={1600}
-                height={900}
-                fetchPriority="high"
-                decoding="async"
-                alt="Taxímetro CLINITAXI Metrix-F185 con su pantalla azul encendida"
-                className="w-full rounded-3xl shadow-2xl shadow-black/50 border border-white/10 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-              />
+          <Reveal retraso={120} className="hidden lg:flex justify-end">
+            <div data-hover-grupo className="relative w-full max-w-xl">
+              <Reveal
+                variante="foto"
+                className="overflow-hidden rounded-3xl border border-white/10 bg-secondary shadow-2xl shadow-black/50"
+              >
+                <img
+                  src={`${base}images/taximetro.jpg`}
+                  srcSet={`${base}images/taximetro-800.jpg 800w, ${base}images/taximetro.jpg 1600w`}
+                  sizes="(min-width: 1280px) 576px, 45vw"
+                  width={1600}
+                  height={900}
+                  fetchPriority="high"
+                  decoding="async"
+                  alt="Taxímetro CLINITAXI Metrix-F185 con su pantalla azul encendida"
+                  className="foto-zoom w-full object-cover"
+                />
+              </Reveal>
               <div className="absolute -bottom-6 -left-8 w-60 rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-white/10">
                 <div className="h-0.5 bg-accent" />
                 <div className="bg-secondary/95 backdrop-blur-sm px-4 py-4 space-y-3">
@@ -167,7 +166,7 @@ export default function Hero({
               </div>
               <div className="absolute -bottom-4 -right-4 w-full h-full rounded-3xl border border-accent/20 -z-10" />
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
 

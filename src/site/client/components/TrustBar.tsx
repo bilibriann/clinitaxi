@@ -17,7 +17,7 @@ export default function TrustBar({
       <div className="container-max mx-auto px-4 md:px-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10">
           {items.map((item, indice) => (
-            <Reveal key={item.icon} retraso={indice * 120}>
+            <Reveal key={item.icon} retraso={indice * 80}>
               <div className="item-interactivo-oscuro flex h-full items-center gap-3 p-4 md:p-6 bg-surface-dark">
                 <span
                   className="material-symbols-outlined text-accent"

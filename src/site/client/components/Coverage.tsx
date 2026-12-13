@@ -135,7 +135,7 @@ function RegionInfo({
         <a
           href={`tel:${region.phoneHref ?? region.phone.replace(/\s/g, '')}`}
           aria-label={`Llamar a ${region.name}: ${region.phone}`}
-          className={`inline-flex items-center gap-1.5 font-label font-bold text-accent hover:underline ${
+          className={`inline-flex items-center gap-1.5 font-label font-bold text-accent subrayado-crece ${
             compact ? 'mt-0.5 text-[11px]' : 'mt-1 text-[13px]'
           }`}
         >
@@ -277,7 +277,7 @@ export default function Coverage({ regions }: { regions: Region[] }) {
           </div>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {regions.map((region, indice) => (
-              <Reveal key={region.name} retraso={indice * 90}>
+              <Reveal key={region.name} retraso={indice * 80}>
                 <div className="tarjeta-interactiva h-full rounded-xl border border-outline-variant p-5">
                   <RegionInfo region={region} align="left" />
                 </div>
